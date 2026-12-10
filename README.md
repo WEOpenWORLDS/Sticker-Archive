@@ -49,3 +49,9 @@ python -m http.server 8000
 ## License
 
 MIT
+
+## Import the first collection archive
+
+For the prepared first batch, upload `Sticker-Archive.zip` to the repository root and commit it to `main`. The deployment workflow will extract only the `Sticker-Archive/stickers/` directory, commit the image files into `stickers/`, remove the uploaded archive, regenerate the manifest, and publish the site.
+
+After the first import, add future collections directly as folders under `stickers/`; each push to `main` automatically rebuilds the index and deploys the site.
