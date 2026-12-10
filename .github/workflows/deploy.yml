@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -19,6 +19,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Import initial collection archive
+        run: |
+          if [ -f Sticker-Archive.zip ]; then
+            rm -rf /tmp/sticker-archive-import
+            mkdir -p /tmp/sticker-archive-import stickers
+            unzip -oq Sticker-Archive.zip 'Sticker-Archive/stickers/*' -d /tmp/sticker-archive-import
+            cp -an /tmp/sticker-archive-import/Sticker-Archive/stickers/. stickers/
+            rm Sticker-Archive.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A stickers/ Sticker-Archive.zip
+            if ! git diff --cached --quiet; then
+              git commit -m "Import initial sticker collection"
+              git push
+            fi
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
